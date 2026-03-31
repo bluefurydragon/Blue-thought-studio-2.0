@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Blue Thought Studios</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">Blue Thought <span>Studios</span></a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="orb"></div>
+      <div class="container">
+        <p class="hero-eyebrow">Let's Talk</p>
+        <h2>Contact</h2>
+        <p>
+          Have a project, a question, or an idea that's half-formed but interesting?
+          Send it over. Clear briefs are great — rough ideas are also fine.
+        </p>
+      </div>
+    </section>
+
+    <section class="overview" style="padding-top: 0;">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- Left: Info -->
+          <div class="contact-info">
+            <p class="section-label">How to Reach Us</p>
+            <h2>Start a Conversation</h2>
+            <p>
+              Use the form or reach out directly. Either way, you'll get a real response
+              — not an auto-reply that goes nowhere.
+            </p>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-text">
+                <strong>Email</strong>
+                <span>youremail@example.com</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">⏱️</div>
+              <div class="contact-item-text">
+                <strong>Response Time</strong>
+                <span>Typically within 24–48 hours</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">🤝</div>
+              <div class="contact-item-text">
+                <strong>Collaborations</strong>
+                <span>Open to long-term creative projects and partnerships</span>
+              </div>
+            </div>
+
+            <div class="notice" style="margin-top: 1.5rem;">
+              <strong>Tip:</strong> The more context you give upfront — scope, deadline, references —
+              the faster we can move.
+            </div>
+          </div>
+
+          <!-- Right: Form -->
+          <div class="contact-form">
+            <p class="section-label">Project Brief</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" name="fname" placeholder="Alex" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" name="lname" placeholder="Morgan" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service">
+                <option value="" disabled selected>Select a service...</option>
+                <option value="illustration">Art & Illustration</option>
+                <option value="book-cover">Book & Cover Art</option>
+                <option value="voice-over">Voice-Over</option>
+                <option value="photo-editing">Photo Editing</option>
+                <option value="video-editing">Video Editing</option>
+                <option value="writing">Writing</option>
+                <option value="custom">Custom / Not Sure Yet</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="budget">Rough Budget (Optional)</label>
+              <input type="text" id="budget" name="budget" placeholder="e.g. $50, flexible, not sure yet" />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Details</label>
+              <textarea id="message" name="message" placeholder="Tell me about the project — what it is, what you need, any relevant references or deadlines..." required></textarea>
+            </div>
+
+            <button type="button" class="form-submit" id="submitBtn">Send Message →</button>
+
+            <p id="formMsg" style="display:none; margin-top: 1rem; font-size: 0.88rem; color: var(--accent); text-align:center;"></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-logo">Blue Thought <span>Studios</span></span>
+      <div class="footer-links">
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <span class="footer-copy">© 2025 Blue Thought Studios.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    const overlay   = document.getElementById('overlay');
+    function toggleMenu(open) {
+      hamburger.classList.toggle('open', open);
+      mobileNav.classList.toggle('open', open);
+      overlay.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    hamburger.addEventListener('click', () => toggleMenu(!mobileNav.classList.contains('open')));
+    overlay.addEventListener('click', () => toggleMenu(false));
+
+    // Form submit (placeholder — wire up to your backend/Formspree)
+    document.getElementById('submitBtn').addEventListener('click', function () {
+      const fname   = document.getElementById('fname').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const msg     = document.getElementById('formMsg');
+
+      if (!fname || !email || !message) {
+        msg.style.color = '#ff6b6b';
+        msg.textContent = 'Please fill in your name, email, and project details.';
+        msg.style.display = 'block';
+        return;
+      }
+
+      // Replace this block with your actual form submission (Formspree, EmailJS, etc.)
+      msg.style.color = 'var(--accent)';
+      msg.textContent = "Message sent! I'll get back to you within 24–48 hours.";
+      msg.style.display = 'block';
+
+      document.getElementById('fname').value = '';
+      document.getElementById('lname').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('service').value = '';
+      document.getElementById('budget').value = '';
+      document.getElementById('message').value = '';
+    });
+  </script>
+
+</body>
+</html>
